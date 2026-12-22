@@ -1,10 +1,11 @@
-from langchain_openai import ChatOpenAI
+# from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 from dotenv import load_dotenv
 from typing import TypedDict, Annotated, Optional, Literal
 
 load_dotenv()
 
-model = ChatOpenAI()
+model = ChatOllama(model='qwen3.5:9b')
 
 # schema
 class Review(TypedDict):
@@ -15,7 +16,7 @@ class Review(TypedDict):
     pros: Annotated[Optional[list[str]], "Write down all the pros inside a list"]
     cons: Annotated[Optional[list[str]], "Write down all the cons inside a list"]
     name: Annotated[Optional[str], "Write the name of the reviewer"]
-    
+     
 
 structured_model = model.with_structured_output(Review)
 
@@ -31,7 +32,7 @@ Stunning 200MP camera with incredible zoom capabilities
 Long battery life with fast charging
 S-Pen support is unique and useful
                                  
-Review by Nitish Singh
+Review by Lakhan Patidar
 """)
 
 print(result['name'])

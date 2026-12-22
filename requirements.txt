@@ -28,3 +28,5 @@ torch
 
 langchain-ollama
 streamlit
+pydantic
+pydantic[email]
